@@ -30,10 +30,6 @@ check(value('companyId'), blockers, 'Klaviyo company ID is set.', 'Klaviyo compa
 check(value('listId'), blockers, 'Klaviyo master list ID is set.', 'Klaviyo master list ID is empty (src/data/site.ts, klaviyo.listId). Sign-ups will be dropped until it is set.');
 
 // Content decisions
-if (value('price') !== undefined && /sprint:\s*\{\s*price:\s*null/.test(siteTs)) {
-  decisions.push('Sprint has no price, so the Advisory page says "Price on request" (offers.sprint.price).');
-} else done.push('Sprint price is set.');
-
 const placeholders = (testimonials.match(/placeholder:\s*true\s*\}/g) ?? []).length;
 const real = (testimonials.match(/^\s*quote:\s*$|^\s*\{ quote:/gm) ?? []).length - placeholders;
 if (real === 0) decisions.push(`No real testimonials yet. The home page shows the brand logos only (${placeholders} placeholders are hidden). Edit src/data/testimonials.ts.`);
@@ -43,7 +39,7 @@ check(value('contactEmail'), decisions, 'Legal contact email is set.', 'Legal pa
 decisions.push(`Reply time is shown as "${value('replyTime')}" on Get in touch and Advisory. Confirm it (replyTime).`);
 decisions.push('About uses the portrait labelled "Portrait placeholder" in Figma. Swap src/assets/textures/about-2.jpg if you have a better one.');
 decisions.push('About lists four values (humility, integrity, tenacity, enjoyment). Confirm you are happy to publish them.');
-decisions.push('Three Advisory FAQ answers and the Privacy, Terms and Cookies pages are drafts. Read them once before launch.');
+decisions.push('Four Advisory FAQ answers and the Privacy, Terms and Cookies pages are drafts. Read them once before launch.');
 
 check(value('ga4'), decisions, 'Analytics ID is set. The cookie banner will show.', 'No analytics ID, so no analytics and no cookie banner (analytics.ga4). Fine to launch like this.');
 

@@ -5,28 +5,37 @@ import Faq from '@/components/Faq.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { site } from '@/data/site';
 
-const { advisory, sprint } = site.offers;
-
-const offers = [
+/** Example projects. Each is a short, fixed piece of work, priced on request. */
+const projects = [
   {
-    name: 'Advisory',
-    tone: 'blue',
-    price: advisory.price,
-    terms: advisory.terms,
-    summary: 'Ongoing advice and coaching, and a second pair of eyes as you grow.',
-    points: ['Monthly strategy call', 'Async support by email', 'Priority list kept up to date'],
+    title: 'Growth audit',
+    text: 'I go through your Shopify, Klaviyo and Meta accounts and your numbers, then tell you where to focus, and which paths would waste time.',
+    get: 'A short written view and a prioritised list for the next 90 days.',
   },
   {
-    name: 'Sprint',
-    tone: 'lime',
-    price: sprint.price,
-    terms: sprint.terms,
-    summary: 'A focused piece of work on your biggest priority.',
-    points: [
-      'A short, focused engagement on one priority',
-      'A clear plan and prioritised next steps',
-      'Handover so your team can deliver',
-    ],
+    title: 'Launch plan',
+    text: 'For a new brand, or a new product from an existing one. The site, the offer, the first email flows and the first ads, in the right order.',
+    get: 'A launch plan your team or agency can work from.',
+  },
+  {
+    title: 'Email and CRM review',
+    text: 'A look at every Klaviyo flow, campaign and segment, with the gaps that cost you repeat orders.',
+    get: 'A list of fixes, ranked by what they are worth.',
+  },
+  {
+    title: 'Creative strategy reset',
+    text: 'For when Meta has stopped working. I review what is live and what has run, and set out the ideas worth testing next.',
+    get: 'A one-page brief and a testing plan.',
+  },
+  {
+    title: 'Hiring a growth lead',
+    text: 'Help deciding what the role should own, writing the brief, and reading the candidates.',
+    get: 'A job description you can post, and a second opinion on the shortlist.',
+  },
+  {
+    title: 'Brand guidelines your team can use',
+    text: 'Turning the brand book into a working system in Figma, so emails, ads and decks come out on brand.',
+    get: 'A guidelines file with colours, type and starter components.',
   },
 ];
 
@@ -56,12 +65,16 @@ const faqs = [
     a: `I watch it and reply, usually within ${site.replyTime}. If I can help, I suggest a next step, often a short call. If not, I say so plainly.`,
   },
   {
+    q: 'How much does a project cost?',
+    a: 'It depends on the project. Tell me what you need in your Loom and I will come back with a fixed price before anything starts.',
+  },
+  {
     q: 'Do you work with brands outside food and drink?',
     a: 'Yes. Food and drink is where I have spent the most time, but I have also worked with beauty, homeware and wellbeing brands. What matters more is that you sell a consumer product and sell at least some of it direct.',
   },
   {
     q: 'Can you run our ads or email for us?',
-    a: 'No. I advise and coach, and you and your team do the delivery. Where you need more hands, I can introduce freelancers or agencies I trust.',
+    a: 'No. I advise, and you and your team do the delivery. Where you need more hands, I can introduce freelancers or agencies I trust.',
   },
   {
     q: 'Who owns the work?',
@@ -71,19 +84,18 @@ const faqs = [
 ---
 
 <Base
-  title="Advisory and coaching"
-  description="Two ways to work with Hugh Duffie: ongoing advisory and coaching, or a one-off sprint on your biggest priority. For founders of consumer brands."
+  title="Advisory"
+  description="Short advisory projects for founders of consumer brands, from growth audits to launch plans, priced on request. Hugh Duffie is also open to board observer, advisory and non-executive roles."
 >
   <Nav slot="nav" current="advisory" />
 
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow">Advisory and coaching</p>
+      <p class="eyebrow">Advisory</p>
       <h1 class="display">Straight advice on growth.</h1>
       <p class="body-l muted lede">
         For founders and brand teams who need a clear view on what to do first. I look at your numbers, your
-        channels, your culture and your creative, and tell you plainly what I would do. Then I coach you and your
-        team while you do it.
+        channels, your culture and your creative, and tell you plainly what I would do.
       </p>
     </div>
   </section>
@@ -91,41 +103,54 @@ const faqs = [
   <section class="section bg-white">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Working together</p>
-        <h2 class="h2">Two ways to work together</h2>
-        <p class="muted">Ongoing advice, or a one-off sprint. No tiers.</p>
+        <p class="eyebrow">Projects</p>
+        <h2 class="h2">What people hire me for</h2>
+        <p class="muted">Short, focused pieces of work with a clear output. Each one is priced on request.</p>
       </div>
-      <div class="offers">
+      <ul class="projects">
         {
-          offers.map((o) => (
-            <article class:list={['offer leaf', `offer--${o.tone}`]}>
+          projects.map((p, i) => (
+            <li class="project leaf">
               <div class="dots" aria-hidden="true">
-                <i class="on" />
-                <i />
-                <i />
-              </div>
-              <h3 class="h4">{o.name}</h3>
-              <p class="offer__price">
-                <span class="h3">{o.price ?? 'Price on request'}</span>
-                <span class="muted">{o.terms}</span>
-              </p>
-              <p class="muted">{o.summary}</p>
-              <ul class="dot-list">
-                {o.points.map((p) => (
-                  <li>{p}</li>
+                {[0, 1, 2].map((n) => (
+                  <i class={n <= i % 3 ? 'on' : ''} />
                 ))}
-              </ul>
-              <a class="btn" href="/contact">
-                Get in touch
-              </a>
-            </article>
+              </div>
+              <h3 class="h4">{p.title}</h3>
+              <p class="muted">{p.text}</p>
+              <p class="project__get">
+                <span class="label-s">You get</span>
+                <span>{p.get}</span>
+              </p>
+            </li>
           ))
         }
+      </ul>
+      <div class="projects__cta">
+        <a class="btn btn--block-mobile" href="/contact">Get in touch</a>
+        <p class="muted">Price on request. Send a short Loom and I will reply with a fixed price.</p>
       </div>
     </div>
   </section>
 
   <section class="section bg-paper">
+    <div class="container">
+      <div class="board leaf">
+        <div class="board__copy">
+          <p class="eyebrow">Board roles</p>
+          <h2 class="h2">Board observer, advisory and non-executive roles</h2>
+          <p class="body-m">
+            I am open to joining the board of a consumer brand as an observer, advisor or non-executive director. I
+            bring the view of someone who has founded a brand, run one as MD and sat in the boardroom, and who still
+            works in the channels every day.
+          </p>
+        </div>
+        <a class="btn btn--secondary btn--block-mobile" href="/contact">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">What we work on</p>
@@ -144,7 +169,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section bg-white">
+  <section class="section bg-paper">
     <div class="container">
       <h2 class="sr-only">Who it is for</h2>
       <div class="fit">
@@ -164,7 +189,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section bg-paper">
+  <section class="section bg-white">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Questions</p>
@@ -194,39 +219,49 @@ const faqs = [
   .lede {
     max-width: 900px;
   }
-  .offers {
+  .projects {
     display: grid;
     gap: var(--gap);
   }
-  .offer {
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    background: var(--white);
+    border: 1.5px solid var(--paper-500);
+  }
+  .project .dots {
+    margin-bottom: 8px;
+  }
+  .project__get {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--paper-500);
+  }
+  .projects__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+  .board {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
-    padding: 32px;
+    gap: 32px;
+    padding: 40px 24px;
+    background: var(--blue-200);
     border: 2px solid var(--ink-900);
   }
-  .offer--blue {
-    background: var(--blue-200);
-  }
-  .offer--lime {
-    background: var(--lime-200);
-  }
-  .offer .dots {
-    margin-bottom: 28px;
-  }
-  .offer__price {
+  .board__copy {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 12px;
-  }
-  .offer__price .h3 {
-    color: var(--blue-500);
-  }
-  .offer .dot-list {
-    flex: 1;
-    margin-bottom: 12px;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 880px;
   }
   .topics {
     display: grid;
@@ -237,7 +272,7 @@ const faqs = [
     flex-direction: column;
     gap: 8px;
     padding: 24px;
-    background: var(--white);
+    background: var(--paper-100);
     border: 1.5px solid var(--paper-500);
   }
   .fit {
@@ -249,7 +284,7 @@ const faqs = [
     flex-direction: column;
     gap: 16px;
     padding: 40px;
-    background: var(--paper-100);
+    background: var(--white);
   }
   .fit__card--yes {
     background: var(--lime-200);
@@ -260,20 +295,28 @@ const faqs = [
     }
   }
   @media (min-width: 600px) {
+    .projects,
     .topics {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .board {
+      padding: 48px;
     }
   }
   @media (min-width: 1024px) {
-    .offers,
-    .fit {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .fit {
-      gap: 48px;
-    }
+    .projects,
     .topics {
       grid-template-columns: repeat(3, 1fr);
+    }
+    .fit {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px;
+    }
+    .board {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
     }
   }
 </style>

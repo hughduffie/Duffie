@@ -23,7 +23,7 @@ pnpm run deploy       # build and publish (after `npx wrangler login`)
 
 | To change | Edit |
 |---|---|
-| Prices, reply time, Klaviyo IDs, analytics, social links | `src/data/site.ts` |
+| Reply time, Klaviyo IDs, analytics, social links | `src/data/site.ts` |
 | Guides: titles, landing page copy, what is inside | `src/data/resources.ts` |
 | Testimonials | `src/data/testimonials.ts` |
 | Page copy | `src/pages/*.astro` (one file per page) |
@@ -44,7 +44,7 @@ Replace a placeholder in `src/data/testimonials.ts` and remove its `placeholder:
 
 ## How it works
 
-- Every page is static HTML. Two small endpoints run on Cloudflare: `/api/subscribe` (guides, Monthly notes,
+- Every page is static HTML. Two small endpoints run on Cloudflare: `/api/subscribe` (guides, notes sign-up,
   values report) and `/api/loom` (Get in touch). They pass the form to Klaviyo from the server, so ad
   blockers do not drop sign-ups.
 - There are no secrets. Klaviyo's public company ID and one list ID are the only credentials, and they live in
@@ -60,7 +60,7 @@ Replace a placeholder in `src/data/testimonials.ts` and remove its `placeholder:
 
 ## Not built yet
 
-- The resource gate modal and the "Before you go" Monthly notes popup from "Web / Popups and states". Guide
+- The resource gate modal and the "Before you go" notes popup from "Web / Popups and states". Guide
   cards link to the gated landing pages instead, which do the same job and can be shared.
 - The email templates on "Web / Emails". Those are built in Klaviyo.
 - Adding a Notion row for each Loom intake. The Klaviyo notification covers it for now.

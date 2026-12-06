@@ -16,12 +16,6 @@ export const site = {
   /** Shown on Get in touch, the Advisory FAQ and the confirmation screen. */
   replyTime: '2 working days',
 
-  /** Advisory page offers. Set `price` to null to show "Price on request". */
-  offers: {
-    advisory: { price: '£1,250', terms: 'a month, minimum 3 months' },
-    sprint: { price: null as string | null, terms: 'one-off' },
-  },
-
   /**
    * Klaviyo. These are public identifiers, not secrets, so they are safe to commit.
    * Find them in Klaviyo: Settings > Account > API keys (Public API key / Site ID),

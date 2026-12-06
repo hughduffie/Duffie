@@ -5,7 +5,7 @@
   var CONFIG = {
     mode: 'live',                 // 'live' posts the report form to /api/subscribe. 'prototype' shows a message instead.
     site: 'https://hughduffie.com/values-exercise',
-    showPricing: true,
+    showPricing: false,
     pricing: [{ name: 'Advisory', price: '£1,250 a month' }, { name: 'Sprint', price: 'One-off' }],
     links: {
       book: '/contact',
@@ -279,7 +279,7 @@
 
     html += '<div class="band"><div class="sec-title"><p class="eyebrow">More free resources</p><h3>Guides from the library</h3><p>Short, practical guides for marketers and founders at consumer brands.</p></div><div class="guides">' + guidesHtml() + '</div><div><a class="btn ghost small" href="' + esc(CONFIG.links.library) + '">See the full guide library</a></div></div>';
 
-    html += '<div class="band"><div class="offer"><div class="sec-title"><p class="eyebrow">Working with Hugh</p><h3>An advisor and coach in your corner</h3><p>Your values show up in every brand decision, written down or not. Hugh advises and coaches a small number of consumer brand founders on growth, alongside a full-time operating role.</p>' +
+    html += '<div class="band"><div class="offer"><div class="sec-title"><p class="eyebrow">Working with Hugh</p><h3>An advisor in your corner</h3><p>Your values show up in every brand decision, written down or not. Hugh takes on short advisory projects and board roles with consumer brands, alongside a full-time operating role.</p>' +
       '<ul><li>A clear view across Klaviyo, Shopify and Meta of where you are and what to do next.</li><li>Help prioritising your next moves.</li><li>An investor lens: ignore sunk costs, and ask whether the business is investable today and what would need to be true.</li><li>Introductions to suppliers, partners and people.</li><li>Experience across bootstrapped, angel-backed, VC-backed, private equity and large corporate growth investment.</li></ul></div>' +
       '<div class="tiers">' + (CONFIG.showPricing ? CONFIG.pricing.map(function (p) { return '<div class="tier"><b>' + esc(p.name) + '</b><span>' + esc(p.price) + '</span></div>'; }).join('') : '') +
       '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"><a class="btn" href="' + esc(CONFIG.links.book) + '">Get in touch</a><a class="btn ghost" href="' + esc(CONFIG.links.advisory) + '">About the advisory</a></div></div></div></div>';

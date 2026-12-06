@@ -13,7 +13,7 @@ pnpm install
 pnpm preflight
 ```
 
-It lists what must be fixed (the Klaviyo list ID) and what is still to confirm (Sprint price, testimonials,
+It lists what must be fixed (the Klaviyo list ID) and what is still to confirm (testimonials,
 reply time and so on). Everything it mentions is edited in `src/data/site.ts` or `src/data/testimonials.ts`.
 
 ## 2. Set up Klaviyo
@@ -32,9 +32,9 @@ Use your own HD Growth Advisory account, not a client account. No private API ke
    | One guide | Has `Requested resource` at least once where `resource` equals the slug |
    | Values exercise | Has `Requested values report` at least once |
    | Loom leads | Has `Submitted Loom intake` at least once |
-   | Monthly notes | Is in the master list (everyone who has given marketing consent) |
+   | Notes | Is in the master list (everyone who has given marketing consent) |
 
-   Profiles also carry `signup_source` (`monthly-notes`, `guide:<slug>` or `values-exercise`), `last_resource`
+   Profiles also carry `signup_source` (`notes`, `guide:<slug>` or `values-exercise`), `last_resource`
    and `role`, if you want to segment on those.
 4. Build the flows on the same events:
 
@@ -45,8 +45,8 @@ Use your own HD Growth Advisory account, not a client account. No private API ke
    | `Submitted Loom intake` | The Get in touch form is sent. | Send the confirmation (email 6) to the sender, and a notification to you with `brand`, `loom_link` and `revenue`. |
 
    The slugs are `brand-guidelines-in-figma`, `creative-strategy-for-founders` and `creator-marketing`.
-5. Who joins the master list: guide requesters (they tick a consent box), Monthly notes sign-ups, and values
-   report requesters who tick the Monthly notes box. Loom senders and values report requesters who leave the
+5. Who joins the master list: guide requesters (they tick a consent box), notes sign-ups, and values
+   report requesters who tick the notes box. Loom senders and values report requesters who leave the
    box unticked are not subscribed. They only receive the email they asked for.
 
 ## 3. Put the site on Cloudflare (no effect on the live site)
@@ -87,7 +87,7 @@ Do this carefully: your email (hd@hughduffie.com) runs on these records.
 ## 6. Check it
 
 - `https://hughduffie.com` and `https://www.hughduffie.com` both load the new site over HTTPS.
-- Ask for a guide with your own address, join Monthly notes, and send a test Loom. Confirm each lands in
+- Ask for a guide with your own address, join the notes list, and send a test Loom. Confirm each lands in
   Klaviyo and the emails arrive.
 - Old links redirect: `/work.html` goes to About, `/e-comm.html` goes to Advisory (see `public/_redirects`).
 - Email still sends and receives.

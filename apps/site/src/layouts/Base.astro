@@ -15,7 +15,9 @@ interface Props {
 
 const { title, description = site.description, noindex = false, bg = 'paper' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.person}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+// Build output is file-based (about.html), so drop .html and index for the public URL.
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(cleanPath, site.url).href;
 const ogImage = new URL('/og.jpg', site.url).href;
 ---
 

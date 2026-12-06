@@ -3,6 +3,7 @@
  * A form opts in with data-form="notes | resource | loom".
  * Success and error states are shown in place, and what was typed is kept on error.
  */
+const PREVIEW = import.meta.env.PUBLIC_SITE_PREVIEW === '1';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LOOM_RE = /^(https?:\/\/)?(www\.)?loom\.com\/share\/[\w-]+/i;
 
@@ -93,11 +94,14 @@ document.addEventListener('submit', async (e) => {
   }
 
   try {
-    const res = await fetch(kind === 'loom' ? '/api/loom' : '/api/subscribe', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(data),
-    });
+    // Preview builds (PUBLIC_SITE_PREVIEW=1) show every success state but send nothing.
+    const res = PREVIEW
+      ? new Response(JSON.stringify({ ok: true }), { status: 200 })
+      : await fetch(kind === 'loom' ? '/api/loom' : '/api/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(data),
+        });
     const out = (await res.json().catch(() => ({}))) as { ok?: boolean; fields?: string[] };
     if (!res.ok || !out.ok) {
       if (out.fields?.length) {
@@ -122,7 +126,7 @@ document.addEventListener('submit', async (e) => {
       wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
       form.reset();
-      toast('Sent. Check your inbox.', 'success');
+      toast(PREVIEW ? 'Preview only: nothing was sent.' : 'Sent. Check your inbox.', 'success');
     }
   } catch {
     toast('Something went wrong. Please try again.', 'error');

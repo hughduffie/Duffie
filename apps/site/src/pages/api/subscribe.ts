@@ -1,6 +1,6 @@
 /**
  * POST /api/subscribe
- * Handles three forms: Monthly notes, the resource gate and the values report.
+ * Handles three forms: Notes, the resource gate and the values report.
  * Marketing sign-ups all go to one master list. What someone did is recorded as an event,
  * so segments in Klaviyo can be built on events rather than on separate lists.
  */
@@ -21,9 +21,9 @@ export const POST: APIRoute = async ({ request }) => {
   const { listId, metrics } = site.klaviyo;
 
   try {
-    // Monthly notes: join the master list.
+    // Notes: join the master list.
     if (form === 'notes') {
-      await subscribe({ email, listId, source: 'Monthly notes', properties: { signup_source: 'monthly-notes' } });
+      await subscribe({ email, listId, source: 'Notes', properties: { signup_source: 'notes' } });
       return json({ ok: true });
     }
 
@@ -50,7 +50,7 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     // Values report: always record the event, which sends the report.
-    // Join the master list only if the Monthly notes box was ticked.
+    // Join the master list only if the notes box was ticked.
     if (form === 'values') {
       const values = Array.isArray(body.values) ? body.values.map((v) => clean(v, 60)).filter(Boolean).slice(0, 10) : [];
       const themes = Array.isArray(body.themes) ? body.themes.map((v) => clean(v, 60)).filter(Boolean).slice(0, 9) : [];
