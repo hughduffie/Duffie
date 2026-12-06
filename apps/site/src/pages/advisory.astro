@@ -9,43 +9,34 @@ import { site } from '@/data/site';
 const projects = [
   {
     title: 'Growth audit',
-    text: 'I go through your Shopify, Klaviyo and Meta accounts and your numbers, then tell you where to focus, and which paths would waste time.',
+    text: 'I go through your numbers, margins, channels and creative, then tell you where to focus and which paths would waste time.',
     get: 'A short written view and a prioritised list for the next 90 days.',
   },
   {
-    title: 'Launch plan',
-    text: 'For a new brand, or a new product from an existing one. The site, the offer, the first email flows and the first ads, in the right order.',
-    get: 'A launch plan your team or agency can work from.',
+    title: 'Positioning',
+    text: 'Who you are for, what you say to them and why they should pick you over the alternatives, tested against how customers actually talk about you.',
+    get: 'A one-page positioning and the message to lead with.',
   },
   {
-    title: 'Email and CRM review',
-    text: 'A look at every Klaviyo flow, campaign and segment, with the gaps that cost you repeat orders.',
-    get: 'A list of fixes, ranked by what they are worth.',
+    title: 'Commercial review',
+    text: 'Pricing, margin, bundles and the mix of direct, retail and marketplaces. Where the money is made, and where it leaks.',
+    get: 'A clear view of your unit economics and the changes worth making.',
+  },
+  {
+    title: 'Budget allocation',
+    text: 'How much to spend on marketing, where to put it, and what it should return, set against your cash and your targets.',
+    get: 'A budget split by channel, with the numbers to judge it by.',
   },
   {
     title: 'Creative strategy reset',
-    text: 'For when Meta has stopped working. I review what is live and what has run, and set out the ideas worth testing next.',
+    text: 'For when paid social has stopped working. I review what is live and what has run, and set out the ideas worth testing next.',
     get: 'A one-page brief and a testing plan.',
   },
   {
-    title: 'Hiring a growth lead',
-    text: 'Help deciding what the role should own, writing the brief, and reading the candidates.',
-    get: 'A job description you can post, and a second opinion on the shortlist.',
+    title: 'AI in your marketing team',
+    text: 'Setting up Claude with your brand, turning your guidelines into a working system in Figma, and the first workflows your team will use every week.',
+    get: 'A brand system your team and AI can both use, and a few working workflows.',
   },
-  {
-    title: 'Brand guidelines your team can use',
-    text: 'Turning the brand book into a working system in Figma, so emails, ads and decks come out on brand.',
-    get: 'A guidelines file with colours, type and starter components.',
-  },
-];
-
-const topics = [
-  { title: 'Priorities and plan', text: 'A short list for the next 90 days.' },
-  { title: 'Shopify and conversion', text: 'Product pages, offers, subscriptions.' },
-  { title: 'Email, SMS and CRM', text: 'Klaviyo flows and segmentation.' },
-  { title: 'Meta ads and creative strategy', text: 'Message, hook, angle, format, offer.' },
-  { title: 'Creator marketing', text: 'Finding, briefing and paying creators.' },
-  { title: 'Brand systems and AI', text: 'Brand guidelines your team can use, built in Figma with code.' },
 ];
 
 const fit = [
@@ -152,25 +143,6 @@ const faqs = [
 
   <section class="section bg-white">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">What we work on</p>
-        <h2 class="h2">Six things I get asked about most</h2>
-      </div>
-      <ul class="topics">
-        {
-          topics.map((t) => (
-            <li>
-              <h3 class="h4">{t.title}</h3>
-              <p class="muted">{t.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section bg-paper">
-    <div class="container">
       <h2 class="sr-only">Who it is for</h2>
       <div class="fit">
         <div class="fit__card fit__card--yes leaf">
@@ -189,7 +161,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section bg-white">
+  <section class="section bg-paper">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Questions</p>
@@ -263,18 +235,6 @@ const faqs = [
     gap: 16px;
     max-width: 880px;
   }
-  .topics {
-    display: grid;
-    gap: 24px;
-  }
-  .topics li {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 24px;
-    background: var(--paper-100);
-    border: 1.5px solid var(--paper-500);
-  }
   .fit {
     display: grid;
     gap: var(--gap);
@@ -284,7 +244,7 @@ const faqs = [
     flex-direction: column;
     gap: 16px;
     padding: 40px;
-    background: var(--white);
+    background: var(--paper-100);
   }
   .fit__card--yes {
     background: var(--lime-200);
@@ -295,8 +255,7 @@ const faqs = [
     }
   }
   @media (min-width: 600px) {
-    .projects,
-    .topics {
+    .projects {
       grid-template-columns: repeat(2, 1fr);
     }
     .board {
@@ -304,8 +263,7 @@ const faqs = [
     }
   }
   @media (min-width: 1024px) {
-    .projects,
-    .topics {
+    .projects {
       grid-template-columns: repeat(3, 1fr);
     }
     .fit {
