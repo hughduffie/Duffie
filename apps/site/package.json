@@ -10,7 +10,9 @@
     "preview": "astro build && astro preview",
     "typecheck": "astro sync && tsc --noEmit",
     "preflight": "node scripts/preflight.mjs",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "golive": "NODE_USE_ENV_PROXY=1 node scripts/golive.mjs",
+    "spec": "node scripts/spec.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.8",

@@ -11,5 +11,5 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'compile' }),
   // No sessions, so the adapter does not ask Cloudflare for a KV namespace.
   session: false,
-  integrations: [sitemap({ filter: (page) => !page.includes('/api/') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/api/') && !page.includes('/guides/') })],
 });

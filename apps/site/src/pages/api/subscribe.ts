@@ -44,7 +44,7 @@ export const POST: APIRoute = async ({ request }) => {
         email,
         firstName,
         metric: metrics.resourceRequested,
-        properties: { resource: resource.slug, resource_title: resource.title, url: `${site.url}/resources/${resource.slug}` },
+        properties: { resource: resource.slug, resource_title: resource.title, url: `${site.url}/guides/${resource.slug}` },
       });
       return json({ ok: true });
     }

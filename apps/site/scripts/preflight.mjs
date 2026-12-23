@@ -39,13 +39,14 @@ check(value('contactEmail'), decisions, 'Legal contact email is set.', 'Legal pa
 decisions.push(`Reply time is shown as "${value('replyTime')}" on Get in touch and Advisory. Confirm it (replyTime).`);
 decisions.push('About uses the portrait labelled "Portrait placeholder" in Figma. Swap src/assets/textures/about-2.jpg if you have a better one.');
 decisions.push('About lists four values (humility, integrity, tenacity, enjoyment). Confirm you are happy to publish them.');
-decisions.push('Four Advisory FAQ answers and the Privacy, Terms and Cookies pages are drafts. Read them once before launch.');
+decisions.push('Five Advisory FAQ answers and the Privacy, Terms and Cookies pages are drafts. Read them once before launch.');
+decisions.push('Loom submissions arrive as a "Submitted Loom intake" event in Klaviyo. Build the notification flow (LAUNCH.md, step 1) or you will not be told about them.');
 
 check(value('ga4'), decisions, 'Analytics ID is set. The cookie banner will show.', 'No analytics ID, so no analytics and no cookie banner (analytics.ga4). Fine to launch like this.');
 
 // Domain
 const routesLive = /^\s*"routes"\s*:/m.test(wrangler);
-check(routesLive, decisions, 'Custom domain route is on in wrangler.jsonc.', 'Custom domain is still commented out in wrangler.jsonc. Until then the site deploys to the workers.dev address only (LAUNCH.md, step 5).');
+check(routesLive, decisions, 'Custom domain route is on in wrangler.jsonc.', 'Custom domain is still commented out in wrangler.jsonc. Until then the site deploys to the workers.dev address only (pnpm golive live turns it on).');
 
 check(existsSync(join(root, 'public/og.jpg')), decisions, 'Share image is present.', 'public/og.jpg is missing, so links will share without an image.');
 

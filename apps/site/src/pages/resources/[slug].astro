@@ -40,7 +40,7 @@ const id = (name: string) => `gate-${name}`;
           <div class="field">
             <label for={id('name')}>First name</label>
             <input id={id('name')} name="firstName" type="text" autocomplete="given-name" placeholder="Alex" />
-            <p class="help">I use this in the email I send you.</p>
+            <p class="help">So I know what to call you.</p>
           </div>
           <div class="field">
             <label for={id('email')}>Email</label>
@@ -49,11 +49,11 @@ const id = (name: string) => `gate-${name}`;
               name="email"
               type="email"
               autocomplete="email"
-              placeholder="alex@example.com"
+              placeholder="you@example.com"
               required
               data-error="Check the email address and try again."
             />
-            <p class="help">I only use this to send you the guide and the follow-up notes.</p>
+            <p class="help">I only use this to send you occasional emails.</p>
           </div>
           <div class="field">
             <label for={id('role')}>What is your role?</label>
@@ -62,24 +62,21 @@ const id = (name: string) => `gate-${name}`;
           </div>
           <label class="check">
             <input type="checkbox" name="consent" required />
-            <span>I agree to receive the guide and occasional emails from Hugh. Unsubscribe any time.</span>
+            <span>I agree to receive occasional emails from Hugh. Unsubscribe any time.</span>
           </label>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="form-alert" role="alert" hidden>Please fix the email address and tick the box to continue.</p>
-          <button class="btn btn--block" type="submit">Send me the guide</button>
+          <button class="btn btn--block" type="submit">Get the guide</button>
           <p class="muted">No spam. Unsubscribe any time.</p>
         </form>
 
         <div class="gate__body" data-state="success" hidden>
           <div class="sent-dots" aria-hidden="true"><i></i><i></i><i class="lime"></i></div>
-          <h2 class="h3">Check your inbox.</h2>
-          <p class="muted">
-            I have sent the guide to <strong data-fill="email">your email address</strong>. If it is not there in a
-            few minutes, check your promotions or spam folder.
-          </p>
+          <h2 class="h3">Your guide is ready.</h2>
+          <p class="muted">Thanks for signing up. Bookmark the guide so you can come back to it.</p>
           <div class="gate__next">
-            <a class="btn btn--secondary" href="/values-exercise">Try the values exercise</a>
-            <a class="btn btn--text" href="/resources">See more guides <span aria-hidden="true">→</span></a>
+            <a class="btn" href={`/guides/${guide.slug}`}>Read the guide</a>
+            <a class="btn btn--text" href="/resources">Back to all resources <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>

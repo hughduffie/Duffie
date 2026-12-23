@@ -1,0 +1,109 @@
+---
+/** The guide itself. Linked from the form's success state. Not indexed, so the form stays the way in. */
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Nav from '@/components/Nav.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { guides } from '@/data/resources';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides');
+  return guides.map((guide) => {
+    const entry = entries.find((e) => e.id === guide.slug);
+    if (!entry) throw new Error(`No guide text for "${guide.slug}" in src/content/guides`);
+    return { params: { slug: guide.slug }, props: { guide, entry } };
+  });
+}
+const { guide, entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={guide.title} description={guide.summary} noindex>
+  <Nav slot="nav" current="resources" />
+  <article class="guide container">
+    <header>
+      <p class="eyebrow">{guide.category} · {guide.time}</p>
+      <h1 class="h1">{guide.title}</h1>
+      <p class="body-m muted">{guide.summary}</p>
+    </header>
+    <div class="guide__body">
+      <Content />
+    </div>
+  </article>
+  <CtaBand title="Want a second opinion?" text="Send me a short Loom about your brand." cta="Get in touch" href="/contact" />
+</Base>
+
+<style>
+  .guide {
+    padding-block: 48px var(--section-y);
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+  }
+  .guide__body {
+    max-width: 760px;
+  }
+  .guide__body :global(h2) {
+    font: var(--h3);
+    letter-spacing: var(--h3-ls);
+    margin: 56px 0 16px;
+  }
+  .guide__body :global(.label) {
+    color: var(--blue-500);
+    margin: 56px 0 0;
+  }
+  .guide__body :global(.label + h2) {
+    margin-top: 12px;
+  }
+  .guide__body :global(p:not(.label)) {
+    margin: 0 0 16px;
+  }
+  .guide__body :global(ul),
+  .guide__body :global(ol) {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+  .guide__body :global(ol) {
+    list-style: decimal;
+  }
+  .guide__body :global(li)::marker {
+    color: var(--blue-500);
+  }
+  .guide__body :global(blockquote) {
+    margin: 0 0 16px;
+    padding: 28px 32px;
+    background: var(--slate-900);
+    color: var(--white);
+    border-radius: 0 56px 0 0;
+  }
+  .guide__body :global(blockquote p) {
+    margin: 0;
+  }
+  .guide__body :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 0 0 16px;
+  }
+  .guide__body :global(th),
+  .guide__body :global(td) {
+    min-width: 150px;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 1.5px solid var(--paper-500);
+    text-align: left;
+    vertical-align: top;
+  }
+  .guide__body :global(th) {
+    background: var(--lime-200);
+  }
+  .guide__body :global(a) {
+    color: var(--blue-500);
+  }
+</style>

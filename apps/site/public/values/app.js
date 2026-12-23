@@ -273,9 +273,9 @@
 
     html += '<div><div class="sec-title"><h3>Keep it or share it</h3><p>Copy your values as text, or as a LinkedIn post you can edit.</p></div><div class="share">' +
       '<div class="card"><h4>Copy your summary</h4><pre id="sumtxt">' + esc(summaryText(sc, sorted)) + '</pre><div><button type="button" class="btn small" data-a="copy" data-t="sumtxt">Copy summary</button> <button type="button" class="btn small ghost" data-a="copy" data-t="posttxt">Copy as a LinkedIn post</button></div><pre id="posttxt" hidden>' + esc(postText()) + '</pre><p class="status" id="copystatus" role="status"></p></div>' +
-      '<form class="card email" id="emailform"><h4>Get this report by email</h4><p>Put your email in and the report arrives in your inbox.</p><div class="field"><label for="em">Email address</label><input id="em" type="email" required autocomplete="email"></div>' +
-      '<label class="check"><input type="checkbox" id="consent" required> <span>Yes, send me the report, and occasional emails with marketing and growth resources from Hugh. Unsubscribe at any time.</span></label>' +
-      '<div><button type="submit" class="btn primary small">Email me the report</button></div><p class="status" id="emailstatus" role="status"></p></form></div></div>';
+      '<form class="card email" id="emailform"><h4>Get notes from Hugh</h4><p>An email now and then on what I am seeing in consumer brands. Your results come with your sign-up, so I can send what fits.</p><div class="field"><label for="em">Email address</label><input id="em" type="email" required autocomplete="email"></div>' +
+      '<label class="check"><input type="checkbox" id="consent" required> <span>I agree to receive occasional emails from Hugh and to share my results with him. Unsubscribe at any time.</span></label>' +
+      '<div><button type="submit" class="btn primary small">Join</button></div><p class="status" id="emailstatus" role="status"></p></form></div></div>';
 
     html += '<div class="band"><div class="sec-title"><p class="eyebrow">More free resources</p><h3>Guides from the library</h3><p>Short, practical guides for marketers and founders at consumer brands.</p></div><div class="guides">' + guidesHtml() + '</div><div><a class="btn ghost small" href="' + esc(CONFIG.links.library) + '">See the full guide library</a></div></div>';
 
@@ -312,7 +312,7 @@
     e.preventDefault();
     var st = $('emailstatus'), email = $('em').value.trim();
     submitLead({ email: email, consent: $('consent').checked, resource: 'values-exercise', topValue: S.ranked[0], values: S.ranked.concat(S.crossed), themes: leadThemes(), notes: leadNotes() }).then(function (r) {
-      st.textContent = r.sent ? 'Thanks. Check your inbox.' : 'Prototype only: no email was sent. On the site this form posts to Klaviyo.';
+      st.textContent = r.sent ? 'You are on the list. Thanks.' : 'Preview only: nothing was sent.';
     }, function () { st.textContent = 'Something went wrong. Please try again.'; });
   }
 

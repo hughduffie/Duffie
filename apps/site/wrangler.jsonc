@@ -13,6 +13,6 @@
   },
   "observability": { "enabled": true }
 
-  // Uncomment at launch, once the hughduffie.com zone is active on Cloudflare (LAUNCH.md, step 5).
+  // `pnpm golive live` turns this on.
   // "routes": [{ "pattern": "hughduffie.com", "custom_domain": true }]
 }

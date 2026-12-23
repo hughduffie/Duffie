@@ -16,7 +16,7 @@ pnpm dev              # http://localhost:4321, forms pretend to send so you can 
 pnpm preflight        # what is left to do before launch
 pnpm build            # production build into dist/
 pnpm preview          # the production build, running as it will on Cloudflare
-pnpm run deploy       # build and publish (after `npx wrangler login`)
+pnpm golive status    # where publishing stands. See LAUNCH.md
 ```
 
 ## Where things are
@@ -30,7 +30,7 @@ pnpm run deploy       # build and publish (after `npx wrangler login`)
 | Colours, type scale, buttons, form styles | `src/styles/global.css` |
 | Nav and footer | `src/components/Nav.astro`, `src/components/Footer.astro` |
 | Redirects from old URLs | `public/_redirects` |
-| The guides themselves | The Figma Slides decks. Outlines are in `guides/*.md` |
+| The guides themselves | `src/content/guides/*.md`. The Figma Slides decks are the presentation version |
 
 ### Add a guide
 
@@ -58,9 +58,11 @@ Replace a placeholder in `src/data/testimonials.ts` and remove its `placeholder:
 - Fonts (Neco, Satoshi, Array) are the Fontshare web files, self-hosted in `public/fonts/`, unconverted.
 - The cookie banner only appears if `analytics.ga4` is set. Analytics loads only after "Accept all".
 
-## Not built yet
+## Design spec
 
-- The resource gate modal and the "Before you go" notes popup from "Web / Popups and states". Guide
-  cards link to the gated landing pages instead, which do the same job and can be shared.
-- The email templates on "Web / Emails". Those are built in Klaviyo.
-- Adding a Notion row for each Loom intake. The Klaviyo notification covers it for now.
+The Figma "Template System" file, pages starting "Web /", is the build spec. How changes flow between it and the
+site is in [design/README.md](./design/README.md). `pnpm spec` checks that the words match.
+
+## Not built
+
+The popups on "Web / Popups and states" and the templates on "Web / Emails". Nothing on the site depends on them.
