@@ -1,6 +1,6 @@
 ---
 import NewsletterForm from './NewsletterForm.astro';
-import { site } from '@/data/site';
+import { site, trackingOn } from '@/data/site';
 import linkedin from '@/assets/icons/linkedin.svg?raw';
 import instagram from '@/assets/icons/instagram.svg?raw';
 const year = new Date().getFullYear();
@@ -37,6 +37,7 @@ const year = new Date().getFullYear();
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
         <li><a href="/cookies">Cookies</a></li>
+        {trackingOn && <li><a href="/cookies" data-cookie-settings>Cookie settings</a></li>}
       </ul>
     </div>
   </div>

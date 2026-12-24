@@ -1,7 +1,7 @@
 ---
 import '@/styles/global.css';
 import Footer from '@/components/Footer.astro';
-import CookieBanner from '@/components/CookieBanner.astro';
+import Tracking from '@/components/Tracking.astro';
 import { site } from '@/data/site';
 
 interface Props {
@@ -25,6 +25,7 @@ const ogImage = new URL('/og.jpg', site.url).href;
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    <Tracking />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -51,7 +52,6 @@ const ogImage = new URL('/og.jpg', site.url).href;
     </main>
     <Footer />
     <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-    <CookieBanner />
     <script>
       import '@/scripts/forms';
     </script>

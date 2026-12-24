@@ -1,5 +1,6 @@
 ---
 import Legal from '@/layouts/Legal.astro';
+import { trackingOn } from '@/data/site';
 ---
 
 <Legal title="Privacy" description="What HD Growth Advisory collects through this website, why, and how to have it removed.">
@@ -26,6 +27,16 @@ import Legal from '@/layouts/Legal.astro';
       join the notes list from your report. If you do, I receive your email address, your top five values, any notes you wrote and
       your theme profile.
     </li>
+    {
+      trackingOn && (
+        <li>
+          <strong>Site tracking.</strong> Only if you accept it in the cookie banner: which pages you visit, and
+          details such as your device and IP address, through Google Analytics, the Meta pixel and Klaviyo. If you are
+          on my email list, Klaviyo links your visits to your email address. The <a href="/cookies">cookies page</a>{' '}
+          explains each one.
+        </li>
+      )
+    }
   </ul>
 
   <h2>My lawful basis</h2>
@@ -34,6 +45,14 @@ import Legal from '@/layouts/Legal.astro';
       <strong>Emails and values results:</strong> your consent. You can withdraw it at any time by unsubscribing or
       by contacting me. I send a confirmation email first, and you only join the list once you confirm.
     </li>
+    {
+      trackingOn && (
+        <li>
+          <strong>Site tracking:</strong> your consent. You can withdraw it at any time in{' '}
+          <a href="/cookies" data-cookie-settings>cookie settings</a>.
+        </li>
+      )
+    }
     <li>
       <strong>Get in touch:</strong> my legitimate interest in replying to people who ask to work with me.
     </li>
@@ -46,8 +65,17 @@ import Legal from '@/layouts/Legal.astro';
   <h2>Where it is kept</h2>
   <p>
     Email addresses and the details above are stored in Klaviyo, the email service I use. The site is hosted on
-    Cloudflare. Both act as processors on my behalf. I do not sell your details or share them with anyone else.
+    Cloudflare. Both act as processors on my behalf. I do not sell your details{trackingOn ? '.' : ' or share them with anyone else.'}
   </p>
+  {
+    trackingOn && (
+      <p>
+        CookieYes keeps a record of your cookie choice for me. If you accept analytics or advertising cookies, Google or
+        Meta also receive the data those cookies collect. Meta uses it for its own purposes too, under its own privacy
+        policy. Both may handle it outside the UK, including in the United States.
+      </p>
+    )
+  }
   <p>
     Klaviyo stores data in the United States. It is certified under the UK Extension to the EU-US Data Privacy
     Framework, which is the safeguard for that transfer.

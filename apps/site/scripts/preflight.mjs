@@ -42,7 +42,7 @@ decisions.push('About lists four values (humility, integrity, tenacity, enjoymen
 decisions.push('Five Advisory FAQ answers and the Privacy, Terms and Cookies pages are drafts. Read them once before launch.');
 decisions.push('Loom submissions arrive as a "Submitted Loom intake" event in Klaviyo. Build the notification flow (LAUNCH.md, step 1) or you will not be told about them.');
 
-check(value('ga4'), decisions, 'Analytics ID is set. The cookie banner will show.', 'No analytics ID, so no analytics and no cookie banner (analytics.ga4). Fine to launch like this.');
+check(value('cookieyesId'), decisions, 'CookieYes ID is set. The banner shows and tracking follows consent.', 'No CookieYes ID (analytics.cookieyesId), so there is no banner and Google Analytics, Meta and Klaviyo tracking are all off.');
 
 // Domain
 const routesLive = /^\s*"routes"\s*:/m.test(wrangler);

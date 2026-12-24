@@ -1,0 +1,115 @@
+---
+/**
+ * Consent and tracking. Goes in <head>, before anything else that sets cookies.
+ *
+ * CookieYes shows the banner and records the choice. Each tag loads only after CookieYes reports
+ * consent for its category:
+ *  - analytics:     Google Analytics
+ *  - advertisement: Meta pixel, Klaviyo onsite tracking
+ *
+ * Without a CookieYes ID nothing here is rendered, so no banner shows and no tag can load.
+ * Turn on "Support Google Consent Mode" in CookieYes as well.
+ */
+import { site, trackingOn } from '@/data/site';
+const cookieyes = site.analytics.cookieyesId;
+const cfg = {
+  ga4: site.analytics.ga4,
+  metaPixel: site.analytics.metaPixel,
+  klaviyo: site.analytics.klaviyoOnsite ? site.klaviyo.companyId : '',
+};
+---
+
+{
+  trackingOn && (
+    <>
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          functionality_storage: 'denied',
+          personalization_storage: 'denied',
+          security_storage: 'granted',
+          wait_for_update: 2000,
+        });
+      </script>
+      <script is:inline define:vars={{ cfg }}>
+        (function () {
+          var loaded = {};
+          function script(src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          }
+          function google(c) {
+            var ad = c.advertisement ? 'granted' : 'denied';
+            window.gtag('consent', 'update', {
+              analytics_storage: c.analytics ? 'granted' : 'denied',
+              ad_storage: ad,
+              ad_user_data: ad,
+              ad_personalization: ad,
+            });
+            if (!cfg.ga4 || !c.analytics || loaded.ga4) return;
+            loaded.ga4 = true;
+            script('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga4));
+            window.gtag('js', new Date());
+            window.gtag('config', cfg.ga4);
+          }
+          function meta() {
+            if (!cfg.metaPixel || loaded.meta) return;
+            loaded.meta = true;
+            var n = (window.fbq = window._fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            });
+            n.push = n;
+            n.loaded = true;
+            n.version = '2.0';
+            n.queue = [];
+            script('https://connect.facebook.net/en_US/fbevents.js');
+            window.fbq('init', cfg.metaPixel);
+            window.fbq('track', 'PageView');
+          }
+          function klaviyo() {
+            if (!cfg.klaviyo || loaded.klaviyo) return;
+            loaded.klaviyo = true;
+            script('https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=' + encodeURIComponent(cfg.klaviyo));
+          }
+          function apply(categories) {
+            var c = {
+              analytics: Boolean(categories && categories.analytics),
+              advertisement: Boolean(categories && categories.advertisement),
+            };
+            // A loaded tag cannot be unloaded, so reload the page when consent is withdrawn.
+            var withdrawn =
+              (loaded.ga4 && !c.analytics) || ((loaded.meta || loaded.klaviyo) && !c.advertisement);
+            if (withdrawn) return location.reload();
+            google(c);
+            if (c.advertisement) {
+              meta();
+              klaviyo();
+            }
+          }
+          // Listeners go on before the CookieYes script, so its first event is not missed.
+          document.addEventListener('cookieyes_banner_load', function (e) {
+            var d = e.detail || {};
+            if (d.isUserActionCompleted) apply(d.categories);
+          });
+          document.addEventListener('cookieyes_consent_update', function () {
+            if (typeof window.getCkyConsent === 'function') apply(window.getCkyConsent().categories);
+          });
+          document.addEventListener('click', function (e) {
+            var t = e.target.closest && e.target.closest('[data-cookie-settings]');
+            if (!t || typeof window.revisitCkyConsent !== 'function') return;
+            e.preventDefault();
+            window.revisitCkyConsent();
+          });
+        })();
+      </script>
+      <script is:inline id="cookieyes" src={`https://cdn-cookieyes.com/client_data/${cookieyes}/script.js`} />
+    </>
+  )
+}

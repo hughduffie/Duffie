@@ -37,9 +37,16 @@ export const site = {
     revision: '2026-07-15',
   },
 
-  /** Optional analytics. Leave empty for none. The cookie banner only appears when one is set. */
+  /**
+   * Tracking. Nothing loads until a visitor accepts the matching CookieYes category, and nothing
+   * loads at all without a CookieYes ID. The Cookies and Privacy pages follow these settings.
+   */
   analytics: {
-    ga4: '', // for example G-XXXXXXXXXX
+    /** The code in the script link CookieYes gives you: cdn-cookieyes.com/client_data/THIS_PART/script.js */
+    cookieyesId: '8201f67211055e172dd12f2fd9201b65',
+    ga4: 'G-7YB6RM0868', // CookieYes: Analytics
+    metaPixel: '3826586347472538', // CookieYes: Advertisement
+    klaviyoOnsite: true, // CookieYes: Advertisement. Uses klaviyo.companyId.
   },
 
   /** Legal pages. Add a contact address before launch. */
@@ -48,6 +55,9 @@ export const site = {
     lastUpdated: '24 December 2026',
   },
 } as const;
+
+/** True once CookieYes is connected. Until then the site has no banner and no tracking. */
+export const trackingOn = Boolean(site.analytics.cookieyesId as string);
 
 export const nav = [
   { label: 'Home', href: '/', key: 'home' },

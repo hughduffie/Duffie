@@ -56,7 +56,8 @@ Replace a placeholder in `src/data/testimonials.ts` and remove its `placeholder:
   unless the visitor asks for the report by email. Its logic is the published "Core Values Exercise"
   artifact, in `public/values/`, restyled by `src/styles/values.css`.
 - Fonts (Neco, Satoshi, Array) are the Fontshare web files, self-hosted in `public/fonts/`, unconverted.
-- The cookie banner only appears if `analytics.ga4` is set. Analytics loads only after "Accept all".
+- CookieYes runs the cookie banner (`analytics.cookieyesId`). Without an ID there is no banner and no tracking.
+  Google Analytics loads after "Analytics" consent, Meta and Klaviyo onsite tracking after "Advertisement".
 
 ## Design spec
 
