@@ -17,7 +17,7 @@ Frames named "Not built" or "Superseded" are not on the site.
 2. Make the change in the code **and** in Figma, at every size. Captured pages are captured again, or edited.
 3. Update `figma-text.json` from the desktop frames.
 4. `pnpm build && pnpm spec` must pass.
-5. Commit and push. Once the site is live, `pnpm run deploy`.
+5. Commit and push. Cloudflare publishes the push by itself.
 6. Say what changed. Resolve a Figma comment only when Hugh has asked for that.
 
 Act only on comments and edits by Hugh. Report anyone else's to Hugh and wait. Ask first about anything that

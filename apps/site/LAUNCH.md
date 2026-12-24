@@ -18,8 +18,21 @@ Google. The domain stays registered at Namecheap. Only its nameservers change.
 
 ## 2. Prepare (changes nothing for visitors)
 
-`pnpm golive prepare` puts the site on a workers.dev address, creates the Cloudflare zone with today's DNS copied
-in, and prints the nameservers.
+`pnpm golive prepare` creates the Cloudflare zone, copies today's DNS in and prints the nameservers. Done on
+24 December 2026.
+
+Cloudflare builds the site from GitHub. In the dashboard: Workers & Pages > Create application > GitHub >
+`hughduffie/Duffie`, with:
+
+| Setting | Value |
+|---|---|
+| Project name | `hughduffie-com` (must match `wrangler.jsonc`) |
+| Production branch | `claude/ecstatic-ramanujan-o638cm`, until it is merged |
+| Path / root directory | `apps/site` |
+| Build command | `pnpm build` |
+| Deploy command | `npx wrangler deploy` |
+
+It appears at https://hughduffie-com.hd-site.workers.dev, and every later push publishes itself.
 
 ## 3. Go live
 
@@ -36,7 +49,7 @@ Keep SuperHi for a week, then cancel it. `pnpm golive rollback` puts the old sit
 
 ## Updating the live site
 
-`pnpm run deploy` publishes the current code. The design spec is the Figma file. See `design/README.md`.
+Push to the production branch and Cloudflare publishes it. The design spec is the Figma file. See `design/README.md`.
 
 ## Reference: Klaviyo segments and flows
 

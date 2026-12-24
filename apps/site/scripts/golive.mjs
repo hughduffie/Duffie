@@ -2,7 +2,7 @@
 /**
  * Publishing, in three commands. Run from apps/site.
  *
- *   pnpm golive prepare   Puts the site on a workers.dev address and copies today's DNS into Cloudflare.
+ *   pnpm golive prepare   Copies today's DNS into Cloudflare.
  *                         The live site and email are not affected. Prints the two nameservers to set.
  *   pnpm golive live      Switches hughduffie.com to this site. Refuses unless everything is ready.
  *   pnpm golive rollback  Points the domain back at the old site.
@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const DOMAIN = 'hughduffie.com';
+const WORKER = 'hughduffie-com'; // the name in wrangler.jsonc
 const API = 'https://api.cloudflare.com/client/v4';
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const ROUTE_ON = '  "routes": [{ "pattern": "hughduffie.com", "custom_domain": true }]';
@@ -57,10 +58,6 @@ async function cf(path, method = 'GET', body) {
   return out.result;
 }
 
-const run = (cmd, args) => {
-  const r = spawnSync(cmd, args, { stdio: 'inherit', env: process.env });
-  if (r.status !== 0) stop(`${cmd} ${args.join(' ')} failed.`);
-};
 const setRoute = (on) => {
   const p = 'wrangler.jsonc';
   let s = readFileSync(p, 'utf8');
@@ -113,7 +110,6 @@ async function prepare() {
   // Once the domain is already serving the new site, the old records must not come back.
   const live = (await records(z.id)).some((r) => same(r, WWW_NEW));
   await ensure(z.id, live ? MAIL_AND_OTHER : [...MAIL_AND_OTHER, ...OLD_SITE]);
-  run('pnpm', ['run', 'deploy']);
   await status();
   console.log('\nNext: once DNSSEC has been off for a day, set those two nameservers in Namecheap (Domain List > Manage > Nameservers > Custom DNS).');
   console.log('The old site and email carry on working while that takes effect.\n');
@@ -144,8 +140,9 @@ async function live() {
   if (!z) stop('run "pnpm golive prepare" first.');
   if (z.status !== 'active') stop('Cloudflare is not in charge of the domain yet. Set the nameservers in Namecheap and wait.');
   const have = await records(z.id);
+  const scripts = await cf(`/accounts/${z.account.id}/workers/scripts`);
+  if (!scripts.some((w) => w.id === WORKER)) stop(`Cloudflare has not built the site yet. Connect the GitHub repository first (LAUNCH.md, step 2).`);
   if (MAIL_AND_OTHER.some((w) => !have.some((h) => same(h, w)))) stop('a mail record is missing. Run "pnpm golive prepare" to put it back.');
-  run('pnpm', ['run', 'build']);
   await wwwRedirect(z.id);
   // Only the old site's own records are removed. Anything unexpected on these names stops the switch.
   const site = have.filter(isSite).filter((r) => !same(r, WWW_NEW) && !r.meta?.read_only);
@@ -153,9 +150,9 @@ async function live() {
   if (unknown.length) stop(`unexpected records on the site's names: ${unknown.map((r) => `${r.type} ${r.name} ${r.content}`).join('; ')}`);
   for (const r of site) await cf(`/zones/${z.id}/dns_records/${r.id}`, 'DELETE');
   await ensure(z.id, [WWW_NEW]);
+  await cf(`/accounts/${z.account.id}/workers/domains`, 'PUT', { hostname: DOMAIN, service: WORKER, zone_id: z.id, environment: 'production' });
   setRoute(true);
-  run('pnpm', ['exec', 'wrangler', 'deploy']);
-  console.log(`\nLive at https://${DOMAIN}. Commit wrangler.jsonc so later deploys keep the domain.\n`);
+  console.log(`\nLive at https://${DOMAIN}. Commit and push wrangler.jsonc so later builds keep the domain.\n`);
 }
 
 async function rollback() {
