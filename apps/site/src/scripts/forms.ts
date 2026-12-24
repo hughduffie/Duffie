@@ -126,7 +126,7 @@ document.addEventListener('submit', async (e) => {
       wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
       form.reset();
-      toast(PREVIEW ? 'Preview only: nothing was sent.' : 'You are on the list. Thanks.', 'success');
+      toast(PREVIEW ? 'Preview only: nothing was sent.' : 'Nearly there. Check your inbox to confirm.', 'success');
     }
   } catch {
     toast('Something went wrong. Please try again.', 'error');

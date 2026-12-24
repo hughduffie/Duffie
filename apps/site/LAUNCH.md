@@ -12,7 +12,8 @@ Google. The domain stays registered at Namecheap. Only its nameservers change.
 2. **Cloudflare.** Create a free account and an API token (My Profile > API Tokens > Create custom token):
    Account: Workers Scripts Edit, Account Settings Read. Zone, all zones: Zone Edit, DNS Edit, Workers Routes
    Edit, Single Redirect Edit.
-3. **Namecheap.** When step 2 below prints two nameservers, set them under Domain List > Manage > Nameservers >
+3. **Namecheap.** Turn off DNSSEC, and wait a day before touching nameservers. If they change while DNSSEC is
+   on, the site and email can stop working for many people. When step 2 below prints two nameservers, set them under Domain List > Manage > Nameservers >
    Custom DNS. First compare Advanced DNS with the list in `scripts/golive.mjs`, and add anything missing there.
 
 ## 2. Prepare (changes nothing for visitors)

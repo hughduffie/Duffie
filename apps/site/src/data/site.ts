@@ -27,7 +27,7 @@ export const site = {
      * One master list. Everyone who gives marketing consent joins it, and segments do the rest.
      * Segments are built in Klaviyo from the events below (see LAUNCH.md, step 2).
      */
-    listId: '',
+    listId: 'XKuRcp',
     /** Metric names the site sends. Build the flows on these in Klaviyo. */
     metrics: {
       resourceRequested: 'Requested resource',

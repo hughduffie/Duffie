@@ -89,6 +89,9 @@ async function status() {
   const ns = await fetch(`https://cloudflare-dns.com/dns-query?name=${DOMAIN}&type=NS`, { headers: { accept: 'application/dns-json' } }).then((r) => r.json());
   console.log(`\nZone on Cloudflare:  ${z ? z.status : 'not created'}`);
   console.log(`Nameservers now:     ${(ns.Answer ?? []).map((a) => a.data).join(', ')}`);
+  const ds = await fetch(`https://cloudflare-dns.com/dns-query?name=${DOMAIN}&type=DS`, { headers: { accept: 'application/dns-json' } }).then((r) => r.json());
+  const signed = (ds.Answer ?? []).some((a) => a.type === 43);
+  console.log(`DNSSEC:              ${signed ? 'ON. Turn it off in Namecheap and wait a day BEFORE changing nameservers' : 'off'}`);
   if (z) {
     console.log(`Nameservers to set:  ${z.name_servers.join(', ')}`);
     const have = await records(z.id);
@@ -112,7 +115,7 @@ async function prepare() {
   await ensure(z.id, live ? MAIL_AND_OTHER : [...MAIL_AND_OTHER, ...OLD_SITE]);
   run('pnpm', ['run', 'deploy']);
   await status();
-  console.log('\nNext: set those two nameservers in Namecheap (Domain List > Manage > Nameservers > Custom DNS).');
+  console.log('\nNext: once DNSSEC has been off for a day, set those two nameservers in Namecheap (Domain List > Manage > Nameservers > Custom DNS).');
   console.log('The old site and email carry on working while that takes effect.\n');
 }
 

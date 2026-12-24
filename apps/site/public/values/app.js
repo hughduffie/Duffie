@@ -312,7 +312,7 @@
     e.preventDefault();
     var st = $('emailstatus'), email = $('em').value.trim();
     submitLead({ email: email, consent: $('consent').checked, resource: 'values-exercise', topValue: S.ranked[0], values: S.ranked.concat(S.crossed), themes: leadThemes(), notes: leadNotes() }).then(function (r) {
-      st.textContent = r.sent ? 'You are on the list. Thanks.' : 'Preview only: nothing was sent.';
+      st.textContent = r.sent ? 'Nearly there. Check your inbox to confirm.' : 'Preview only: nothing was sent.';
     }, function () { st.textContent = 'Something went wrong. Please try again.'; });
   }
 
