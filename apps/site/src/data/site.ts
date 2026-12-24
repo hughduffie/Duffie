@@ -44,8 +44,8 @@ export const site = {
 
   /** Legal pages. Add a contact address before launch. */
   legal: {
-    contactEmail: '',
-    lastUpdated: '14 November 2026',
+    contactEmail: 'hd@hughduffie.com',
+    lastUpdated: '24 December 2026',
   },
 } as const;
 

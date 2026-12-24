@@ -13,8 +13,16 @@ const { variant = 'footer', id } = Astro.props;
   <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <button class:list={['btn', variant === 'band' && 'btn--lime']} type="submit">Join</button>
 </form>
+<p class="notes-privacy">
+  You will get an email to confirm. My emails record opens and clicks. Unsubscribe any time. See the{' '}
+  <a href="/privacy">privacy page</a>.
+</p>
 
 <style>
+  .notes-privacy {
+    margin-top: 8px;
+    font: 400 15px/22px var(--sans);
+  }
   .notes {
     display: flex;
     width: 100%;
