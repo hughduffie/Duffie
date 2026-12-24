@@ -35,6 +35,11 @@ function setError(input: HTMLInputElement, on: boolean) {
 
 function invalid(input: HTMLInputElement): boolean {
   const value = input.value.trim();
+  // Guides: the email only matters if the person ticked the box to get emails.
+  if (input.hasAttribute('data-needed-for-consent')) {
+    const consent = input.form?.querySelector<HTMLInputElement>('input[name="consent"]')?.checked;
+    return Boolean(consent) && !EMAIL_RE.test(value);
+  }
   if (input.type === 'checkbox') return input.required && !input.checked;
   if (!value) return input.required;
   if (input.type === 'email') return !EMAIL_RE.test(value);
@@ -95,7 +100,8 @@ document.addEventListener('submit', async (e) => {
 
   try {
     // Preview builds (PUBLIC_SITE_PREVIEW=1) show every success state but send nothing.
-    const res = PREVIEW
+    // A guide opened without consent to emails sends nothing.
+    const res = PREVIEW || (kind === 'resource' && data.consent !== true)
       ? new Response(JSON.stringify({ ok: true }), { status: 200 })
       : await fetch(kind === 'loom' ? '/api/loom' : '/api/subscribe', {
           method: 'POST',

@@ -50,10 +50,10 @@ const id = (name: string) => `gate-${name}`;
               type="email"
               autocomplete="email"
               placeholder="you@example.com"
-              required
+              data-needed-for-consent
               data-error="Check the email address and try again."
             />
-            <p class="help">I only use this to send you occasional emails.</p>
+            <p class="help">Only needed if you want occasional emails from me.</p>
           </div>
           <div class="field">
             <label for={id('role')}>What is your role?</label>
@@ -61,13 +61,13 @@ const id = (name: string) => `gate-${name}`;
             <p class="help">Optional. It helps me tailor what I send.</p>
           </div>
           <label class="check">
-            <input type="checkbox" name="consent" required />
-            <span>I agree to receive occasional emails from Hugh, which record opens and clicks. Unsubscribe any time. See the <a href="/privacy">privacy page</a>.</span>
+            <input type="checkbox" name="consent" />
+            <span>Optional: I agree to receive occasional emails from Hugh, which record opens and clicks. Unsubscribe any time. See the <a href="/privacy">privacy page</a>.</span>
           </label>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <p class="form-alert" role="alert" hidden>Please fix the email address and tick the box to continue.</p>
+          <p class="form-alert" role="alert" hidden>Please check the email address to continue.</p>
           <button class="btn btn--block" type="submit">Get the guide</button>
-          <p class="muted">No spam. Unsubscribe any time.</p>
+          <p class="muted">You can read the guide without signing up. If you leave the box unticked, nothing is sent to me.</p>
         </form>
 
         <div class="gate__body" data-state="success" hidden>

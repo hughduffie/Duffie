@@ -80,6 +80,6 @@ Use your own HD Growth Advisory account, not a client account. No private API ke
    | `Submitted Loom intake` | The Get in touch form is sent. | **Needed:** notify you, with `brand`, `loom_link` and `revenue`. |
 
    The slugs are `brand-guidelines-in-figma`, `creative-strategy-for-founders` and `creator-marketing`.
-5. Who joins the master list: guide requesters (they tick a consent box), notes sign-ups, and values
+5. Who joins the master list: guide readers who tick the optional consent box (nothing is sent for the rest), notes sign-ups, and values
    report requesters who tick the notes box. Loom senders and values report requesters who leave the
    box unticked are not subscribed. They only receive the email they asked for.
